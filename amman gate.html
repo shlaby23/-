@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة عمان للنقل البري - شركة شحن بري متخصصة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a3a5f;
+            --secondary: #2c6aa0;
+            --accent: #e6b325;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --success: #28a745;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info span {
+            margin-left: 15px;
+        }
+
+        .lang-switcher button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .header-main {
+            padding: 15px 0;
+        }
+
+        .header-main .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-left: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1s;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background-color: #d19c1f;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:active::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 120%;
+            height: 120%;
+            background: rgba(230,179,37,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            animation: ripple 0.5s linear;
+            z-index: 1;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        /* شريط المميزات */
+        .features-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            background: var(--secondary);
+            color: #fff;
+            padding: 18px 0;
+            font-size: 1.1rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .feature-item i {
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            transition: var(--transition), transform 0.5s cubic-bezier(.68,-0.55,.27,1.55);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.08) rotate(-2deg);
+        }
+
+        /* عداد متحرك */
+        .stats {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+            padding: 20px 30px;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* Services Section */
+        .services {
+            background-color: var(--light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition), transform 0.4s cubic-bezier(.68,-0.55,.27,1.55);
+        }
+
+        .service-card:hover {
+            transform: scale(1.07) rotate(-2deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.13);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        /* قسم لماذا نحن */
+        .why-us-section {
+            background: var(--light);
+            padding: 60px 0;
+        }
+
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .why-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+            padding: 25px 20px;
+            text-align: center;
+            transition: var(--transition), transform 0.4s cubic-bezier(.68,-0.55,.27,1.55);
+        }
+
+        .why-card:hover {
+            transform: scale(1.06) rotate(-1deg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.13);
+        }
+
+        .why-icon {
+            font-size: 2.3rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        /* تقسيمات مرئية بين الأقسام */
+        .section-divider {
+            width: 80%;
+            margin: 40px auto;
+            border: none;
+            border-top: 2px dashed var(--accent);
+            opacity: 0.5;
+        }
+        /* بطاقة المدير العام */
+        .manager-card {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+            padding: 20px;
+            margin-bottom: 30px;
+            gap: 20px;
+            max-width: 400px;
+        }
+        .manager-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
+        .manager-card .manager-info {
+            flex: 1;
+        }
+        /* تقسيمات الخدمات */
+        .service-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .service-detail-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+            padding: 25px 20px;
+            text-align: center;
+            transition: var(--transition), transform 0.4s cubic-bezier(.68,-0.55,.27,1.55);
+        }
+        .service-detail-card:hover {
+            transform: scale(1.06) rotate(-1deg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.13);
+        }
+        .service-detail-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        /* تحسين ظهور الأقسام */
+        .main-section.fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .main-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-links h4, .footer-contact h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h4::after, .footer-contact h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: white;
+            padding-right: 5px;
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* تأثير zoom-in */
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.7s, transform 0.7s;
+        }
+
+        .zoom-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .tracking-form {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background-color: white;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                z-index: 1001;
+                padding: 80px 20px 20px;
+            }
+            
+            nav.active {
+                right: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 0 0 20px 0;
+            }
+            
+            .close-menu {
+                position: absolute;
+                top: 20px;
+                left: 20px;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                color: var(--primary);
+                cursor: pointer;
+            }
+            
+            .overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: 1000;
+                display: none;
+            }
+            
+            .overlay.active {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .features-bar {
+                flex-direction: column;
+                gap: 15px;
+                font-size: 1rem;
+                padding: 12px 0;
+            }
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .manager-card {
+                flex-direction: column;
+                align-items: flex-start;
+                max-width: 100%;
+            }
+            .service-details, .why-us-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/962790000000" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> 00962-790000000</span>
+                    <span><i class="fas fa-envelope"></i> info@omanah-gate.com</span>
+                </div>
+                <div class="lang-switcher">
+                    <button>EN</button>
+                    <button>AR</button>
+                </div>
+            </div>
+        </div>
+        <div class="header-main">
+            <div class="container">
+                <div class="logo">
+                    <img src="https://via.placeholder.com/50x50/1a3a5f/ffffff?text=OG" alt="بوابة عمان للنقل البري">
+                    <h1>بوابة عمان للنقل البري</h1>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav>
+                    <button class="close-menu">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">عن الشركة</a></li>
+                        <li><a href="#services">خدماتنا</a></li>
+                        <li><a href="#partners">شركاؤنا</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط المميزات أعلى الخدمات -->
+    <div class="features-bar zoom-in">
+        <div class="feature-item"><i class="fas fa-shield-alt"></i> أمان عالي</div>
+        <div class="feature-item"><i class="fas fa-clock"></i> سرعة في التوصيل</div>
+        <div class="feature-item"><i class="fas fa-users"></i> دعم عملاء 24/7</div>
+        <div class="feature-item"><i class="fas fa-truck-moving"></i> أسطول حديث</div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero main-section fade-in" id="home">
+        <div class="container">
+            <h2>بوابة عمان للنقل البري</h2>
+            <p>شركة رائدة في مجال النقل البري محلياً ودولياً، نضمن لك توصيل شحناتك بأمان وسرعة مع فريق محترف وخدمة عملاء على مدار الساعة</p>
+            <a href="#contact" class="btn">اطلب خدمة الآن</a>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- About Section -->
+    <section id="about" class="main-section fade-in">
+        <div class="container">
+            <div class="section-title">
+                <h2>عن الشركة</h2>
+            </div>
+            <!-- عداد متحرك -->
+            <div class="stats zoom-in">
+                <div class="stat-card">
+                    <div class="stat-number" id="yearsExp">0</div>
+                    <div class="stat-label">سنة خبرة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="shipments">0</div>
+                    <div class="stat-label">شحنة منجزة</div>
+                </div>
+            </div>
+            <div class="manager-card">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="عبد الناصر الشلبي">
+                <div class="manager-info">
+                    <h4>عبد الناصر الشلبي</h4>
+                    <span style="color:var(--gray);font-size:0.95rem;">المدير العام والمؤسس</span>
+                </div>
+            </div>
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <h3>من نحن</h3>
+                    <p>تأسست شركة بوابة عمان للنقل البري في عام 2005 بمبادرة من المدير العام عبد الناصر الشلبي، وتمكنت على مدى سنوات من بناء سمعة طيبة في مجال النقل البري محلياً ودولياً.</p>
+                    <p>نمتلك أسطولاً حديثاً من الشاحنات المجهزة بأحدث التقنيات، وفرق عمل مدربة على أعلى مستوى لضمان سلامة الشحنات ووصولها في الوقت المحدد.</p>
+                    <p>نقدم خدماتنا في جميع أنحاء المملكة الأردنية الهاشمية والدول المجاورة، مع التزامنا التام بمعايير الجودة والسلامة.</p>
+                    <a href="#about" class="btn">المزيد عنا</a>
+                </div>
+                <div class="about-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1566576721346-b7b9d4d65a31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="شاحنات بوابة عمان">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Services Section -->
+    <section class="services main-section fade-in" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>خدماتنا</h2>
+            </div>
+            <div class="service-details">
+                <div class="service-detail-card fade-in">
+                    <div class="service-detail-icon"><i class="fas fa-truck"></i></div>
+                    <h4>النقل المحلي</h4>
+                    <p>نقل بري داخل الأردن بكافة المحافظات والمناطق، مع خدمة التوصيل من الباب إلى الباب.</p>
+                </div>
+                <div class="service-detail-card fade-in">
+                    <div class="service-detail-icon"><i class="fas fa-globe"></i></div>
+                    <h4>النقل الدولي</h4>
+                    <p>نقل شحناتك إلى السعودية، العراق، سوريا، ولبنان بأسعار تنافسية.</p>
+                </div>
+                <div class="service-detail-card fade-in">
+                    <div class="service-detail-icon"><i class="fas fa-shipping-fast"></i></div>
+                    <h4>الشحن السريع</h4>
+                    <p>شحن سريع للمستعجلات مع ضمان وصول الشحنة في أقصر وقت ممكن.</p>
+                </div>
+                <div class="service-detail-card fade-in">
+                    <div class="service-detail-icon"><i class="fas fa-boxes"></i></div>
+                    <h4>الشحن بالحاويات</h4>
+                    <p>نقل البضائع بالحاويات المغلقة لحماية الشحنات من العوامل الجوية.</p>
+                </div>
+                <div class="service-detail-card fade-in">
+                    <div class="service-detail-icon"><i class="fas fa-temperature-low"></i></div>
+                    <h4>الشحن المبرد</h4>
+                    <p>نقل البضائع التي تحتاج إلى تبريد مثل المواد الغذائية والأدوية.</p>
+                </div>
+                <div class="service-detail-card fade-in">
+                    <div class="service-detail-icon"><i class="fas fa-warehouse"></i></div>
+                    <h4>التخزين</h4>
+                    <p>توفير مساحات تخزين آمنة ومجهزة لاحتياجاتك المؤقتة قبل إعادة توزيع البضائع.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- لماذا نحن -->
+    <section class="why-us-section main-section zoom-in">
+        <div class="container">
+            <div class="section-title">
+                <h2>لماذا تختار بوابة عمان؟</h2>
+            </div>
+            <div class="why-us-grid">
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-award"></i></div>
+                    <h4>خبرة طويلة</h4>
+                    <p>أكثر من 18 سنة في مجال النقل البري.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-headset"></i></div>
+                    <h4>دعم متواصل</h4>
+                    <p>فريق خدمة عملاء متواجد دائماً لخدمتك.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-truck"></i></div>
+                    <h4>أسطول حديث</h4>
+                    <p>شاحنات مجهزة بأحدث التقنيات.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>تأمين كامل</h4>
+                    <p>جميع الشحنات مؤمنة ضد الحوادث والسرقة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Partners Section -->
+    <section id="partners" class="main-section fade-in">
+        <div class="container">
+            <div class="section-title">
+                <h2>شركاؤنا</h2>
+                <p>نفتخر بالشراكة مع أبرز الشركات المحلية والدولية</p>
+            </div>
+            <div class="partners-grid">
+                <div class="partner-logo fade-in">
+                    <img src="https://via.placeholder.com/150x60/1a3a5f/ffffff?text=Partner1" alt="شريك 1">
+                </div>
+                <div class="partner-logo fade-in">
+                    <img src="https://via.placeholder.com/150x60/1a3a5f/ffffff?text=Partner2" alt="شريك 2">
+                </div>
+                <div class="partner-logo fade-in">
+                    <img src="https://via.placeholder.com/150x60/1a3a5f/ffffff?text=Partner3" alt="شريك 3">
+                </div>
+                <div class="partner-logo fade-in">
+                    <img src="https://via.placeholder.com/150x60/1a3a5f/ffffff?text=Partner4" alt="شريك 4">
+                </div>
+                <div class="partner-logo fade-in">
+                    <img src="https://via.placeholder.com/150x60/1a3a5f/ffffff?text=Partner5" alt="شريك 5">
+                </div>
+                <div class="partner-logo fade-in">
+                    <img src="https://via.placeholder.com/150x60/1a3a5f/ffffff?text=Partner6" alt="شريك 6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- FAQ Section -->
+    <section class="faq-section main-section fade-in" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>الأسئلة الشائعة</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>كم تستغرق مدة الشحن داخل الأردن؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>مدة الشحن داخل الأردن تتراوح بين 24-48 ساعة حسب الوجهة، مع إمكانية تقديم خدمة الشحن السريع خلال 12 ساعة لمعظم المناطق.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>هل تقدمون خدمة التتبع المباشر للشحنات؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نعم، نوفر نظام تتبع مباشر يمكنك من متابعة شحنتك خطوة بخطوة عبر الموقع أو التطبيق، مع إشعارات فورية عند أي تغيير في حالة الشحنة.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>ما هي طرق الدفع المتاحة؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نتقبل الدفع نقداً عند الاستلام، التحويل البنكي، أو الدفع الإلكتروني عبر البطاقات الائتمانية. كما نوفر خصومات للعملاء الدائمين والشركات.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>هل تشمل خدماتكم التأمين على البضائع؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نعم، جميع الشحنات مؤمنة ضد الحوادث والسرقة. يمكنك اختيار باقة التأمين المناسبة لشحنتك حسب قيمتها وطبيعتها.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Contact Section -->
+    <section id="contact" class="main-section fade-in">
+        <div class="container">
+            <div class="section-title">
+                <h2>اتصل بنا</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>عنواننا</h3>
+                            <p>عمان، الأردن - منطقة الصناعية</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>هاتف</h3>
+                            <p>00962-790000000</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>البريد الإلكتروني</h3>
+                            <p>info@omanah-gate.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3>ساعات العمل</h3>
+                            <p>الأحد - الخميس: 8:00 صباحاً - 6:00 مساءً</p>
+                            <p>الجمعة والسبت: مغلق</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="الاسم الكامل" required>
+                        <input type="email" placeholder="البريد الإلكتروني" required>
+                        <input type="tel" placeholder="رقم الهاتف">
+                        <input type="text" placeholder="الموضوع">
+                        <textarea placeholder="الرسالة" required></textarea>
+                        <button type="submit" class="btn">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>بوابة عمان للنقل البري</h3>
+                    <p>شركة رائدة في مجال النقل البري محلياً ودولياً، نضمن لك توصيل شحناتك بأمان وسرعة.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">عن الشركة</a></li>
+                        <li><a href="#services">خدماتنا</a></li>
+                        <li><a href="#partners">شركاؤنا</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>معلومات الاتصال</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> عمان، الأردن - منطقة الصناعية</p>
+                    <p><i class="fas fa-phone"></i> 00962-790000000</p>
+                    <p><i class="fas fa-envelope"></i> info@omanah-gate.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; 2023 بوابة عمان للنقل البري</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay"></div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const closeMenuBtn = document.querySelector('.close-menu');
+        const nav = document.querySelector('nav');
+        const overlay = document.querySelector('.overlay');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.classList.add('active');
+            overlay.classList.add('active');
+        });
+        
+        closeMenuBtn.addEventListener('click', () => {
+            nav.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+        
+        overlay.addEventListener('click', () => {
+            nav.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+        
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+        
+        // عداد متحرك للأرقام
+        function animateCounter(id, end, duration) {
+            const el = document.getElementById(id);
+            let start = 0;
+            const step = Math.ceil(end / (duration / 20));
+            const timer = setInterval(() => {
+                start += step;
+                if (start >= end) {
+                    el.textContent = end;
+                    clearInterval(timer);
+                } else {
+                    el.textContent = start;
+                }
+            }, 20);
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            animateCounter('yearsExp', 18, 900);
+            animateCounter('shipments', 12000, 1200);
+        });
+        
+        // Scroll Animation (تطبيق على fade-in و zoom-in)
+        const fadeElements = document.querySelectorAll('.fade-in, .main-section, .zoom-in');
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        window.addEventListener('scroll', fadeInOnScroll);
+        fadeInOnScroll();
+        
+        // Language Switcher (Basic Implementation)
+        const langButtons = document.querySelectorAll('.lang-switcher button');
+        
+        langButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // In a real implementation, this would change the site language
+                alert('سيتم تغيير اللغة إلى ' + button.textContent);
+            });
+        });
+    </script>
+</body>
+</html>
